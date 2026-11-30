@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <title>浏览日报</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="popup">
+  <div class="wrap">
+    <div class="row" style="justify-content:space-between;margin-bottom:12px">
+      <strong style="font-size:15px">今天</strong>
+      <a href="report.html" target="_blank" id="open-report" style="font-size:12px">打开日报 →</a>
+    </div>
+    <section class="cards" id="stats"></section>
+    <div class="card" style="padding:14px 16px;margin:10px 0 12px">
+      <h2 style="font-size:13px;margin-bottom:8px">停留最多</h2>
+      <div class="site-bars" id="sites"><div class="muted" style="font-size:12px">暂无记录</div></div>
+    </div>
+    <button id="btn-gen" style="width:100%">生成今日报告</button>
+    <p class="muted" style="font-size:11px;text-align:center;margin:10px 0 0" id="hint"></p>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

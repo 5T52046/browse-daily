@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <title>浏览日报 · 设置</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="wrap" style="max-width:720px">
+    <h1 style="font-size:22px;margin-bottom:6px">设置</h1>
+    <p class="muted" style="margin-top:0;font-size:13px">数据只存在这台电脑的浏览器里。只有点「生成报告」时，摘要才会发送到你填写的 AI 接口。</p>
+
+    <section class="card">
+      <h2>AI 接口<span class="sub">OpenAI 兼容协议</span></h2>
+      <div class="form">
+        <div class="field">
+          <label for="baseUrl">Base URL</label>
+          <input type="text" id="baseUrl" list="presets" placeholder="https://api.deepseek.com/v1" />
+          <datalist id="presets">
+            <option value="https://api.deepseek.com/v1" label="DeepSeek"></option>
+            <option value="https://api.openai.com/v1" label="OpenAI"></option>
+            <option value="https://api.moonshot.cn/v1" label="Kimi"></option>
+            <option value="https://dashscope.aliyuncs.com/compatible-mode/v1" label="通义千问"></option>
+            <option value="http://localhost:11434/v1" label="Ollama 本地"></option>
+          </datalist>
+          <span class="hint">填到 /v1 为止，程序会自动拼 /chat/completions。也可以直接填完整地址。</span>
+        </div>
+        <div class="field">
+          <label for="model">模型名</label>
+          <input type="text" id="model" placeholder="deepseek-chat" />
+        </div>
+        <div class="field">
+          <label for="apiKey">API Key</label>
+          <div class="row">
+            <input type="password" id="apiKey" placeholder="sk-..." style="flex:1;min-width:240px" />
+            <button class="ghost" type="button" id="btn-show">显示</button>
+            <button class="ghost" type="button" id="btn-test">测试连接</button>
+          </div>
+          <span class="hint">只保存在本机 chrome.storage.local，不会上传到任何第三方（除了你自己填的 AI 接口）。建议用低额度 Key。</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>日报</h2>
+      <div class="form">
+        <div class="field">
+          <label for="scheduleTime">每天生成时间</label>
+          <div class="row">
+            <input type="time" id="scheduleTime" />
+            <label class="check"><input type="checkbox" id="autoGenerate" /> 到点自动生成</label>
+          </div>
+          <span class="hint">电脑没开机就不会触发；下次启动时会自动补生成昨天还没生成的报告。</span>
+        </div>
+        <div class="field">
+          <label for="maxChars">每个页面保留的正文长度</label>
+          <div class="row">
+            <input type="number" id="maxChars" min="500" max="8000" step="500" style="width:120px" />
+            <span class="hint">字。越长日报越准，也越费 token。</span>
+          </div>
+        </div>
+        <div class="field">
+          <label for="keepDays">原始记录保留天数</label>
+          <div class="row">
+            <input type="number" id="keepDays" min="7" max="730" step="1" style="width:120px" />
+            <span class="hint">天。报告不会被清理。</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>排除的站点<span class="sub">每行一个域名，支持子域名</span></h2>
+      <textarea id="blacklist" rows="7" spellcheck="false"></textarea>
+      <p class="hint" style="font-size:12px;color:var(--ink-3)">默认排除邮箱、支付、网银、政务站点。这些站点的正文和交互都不会被记录。</p>
+    </section>
+
+    <div class="row" style="margin-bottom:24px">
+      <button id="btn-save">保存设置</button>
+      <span class="muted" id="save-hint" style="font-size:13px"></span>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script type="module" src="options.js"></script>
+</body>
+</html>

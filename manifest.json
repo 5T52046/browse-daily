@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "浏览日报 BrowseDaily",
+  "version": "0.1.0",
+  "description": "本地记录每天浏览的网页与轻量交互，用自己的 AI 接口生成每日总结。数据只存在本机。",
+  "permissions": [
+    "tabs",
+    "storage",
+    "alarms",
+    "webNavigation",
+    "unlimitedStorage"
+  ],
+  "host_permissions": ["http://*/*", "https://*/*"],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "浏览日报",
+    "default_popup": "popup.html"
+  },
+  "options_page": "options.html",
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "minimum_chrome_version": "116"
+}

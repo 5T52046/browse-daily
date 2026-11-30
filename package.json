@@ -1,0 +1,10 @@
+{
+  "name": "browse-daily",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Chrome 扩展：本地记录浏览与轻量交互，用第三方 AI 生成每日报告",
+  "scripts": {
+    "test": "node tests/run-tests.mjs"
+  }
+}
